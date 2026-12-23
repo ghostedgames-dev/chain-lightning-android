@@ -14,6 +14,7 @@ jobs:
       - run: mkdir -p www assets && cp index.html manifest.json icon-192.png icon-512.png icon-maskable-512.png www/ && cp icon-only.png icon-foreground.png icon-background.png assets/
       - run: npm install
       - run: npx cap add android
+      - run: sed -i 's#</manifest>#<uses-permission android:name="android.permission.VIBRATE" /></manifest>#' android/app/src/main/AndroidManifest.xml
       - run: npx @capacitor/assets generate --android --iconBackgroundColor '#0a0f19' --iconBackgroundColorDark '#0a0f19'
       - run: npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
